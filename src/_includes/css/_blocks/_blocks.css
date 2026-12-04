@@ -3,6 +3,7 @@
 @import "./logo.css";
 @import "./mouse-bookworm.css";
 @import "./pagination.css";
+@import "./snow-globe.css";
 
 @import "./post-legacy.css" layer(legacy);
 @import "./timeline-legacy.css" layer(legacy);
