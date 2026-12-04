@@ -1,0 +1,29 @@
+snow-globe canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.45;
+  pointer-events: none;
+  z-index: 1000;
+
+  --color-hue-snow: 235;
+
+  --color-snow: light-dark(
+    oklch(from var(--primary) 76% calc(c + 0.07) var(--color-hue-snow)),
+    oklch(from var(--primary) 98% calc(c / 6) var(--color-hue-snow))
+  );
+
+  --color-snow-soft: light-dark(
+    oklch(from var(--primary) 80% calc(c + 0.35) var(--color-hue-snow)),
+    oklch(from var(--primary) 99% calc(c / 10) var(--color-hue-snow))
+  );
+
+  color: var(--color-snow);
+  outline-color: var(--color-snow-soft);
+}
+
+[data-theme-appearance="dark"] snow-globe canvas {
+  opacity: 0.55;
+}

@@ -64,6 +64,8 @@
       <script type="module" src="/assets/js/components/read-more.js"></script>
     {{ /if }}
 
+    <script type="module" src="/assets/js/components/snow-globe.js"></script>
+
     <script>
       // btw thank you to [Jim Nielsen](https://blog.jim-nielsen.com) for the
       // theme picker code, which I stole all of.
@@ -232,6 +234,7 @@
     {{ it.extra_head?.join("\n") }}
   </head>
   <body>
+    <snow-globe></snow-globe>
     {{ content }}
   </body>
 </html>
