@@ -1,0 +1,15 @@
+like-button button svg path {
+  transition: fill 150ms ease;
+}
+
+like-button button:not([aria-pressed="true"]):hover svg path {
+  fill: color-mix(in srgb, currentColor 25%, transparent);
+}
+
+like-button button[aria-pressed="true"] svg path {
+  fill: currentColor;
+}
+
+like-button button[aria-disabled="true"] {
+  cursor: not-allowed;
+}

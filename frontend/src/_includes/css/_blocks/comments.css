@@ -1,0 +1,259 @@
+comment-form {
+  display: block;
+}
+
+comment-avatar {
+  grid-area: avatar;
+  position: relative;
+  aspect-ratio: 1;
+  height: 2em;
+
+  &:has(button) {
+    cursor: pointer;
+  }
+
+  button {
+    all: unset;
+    cursor: pointer;
+    display: block;
+    position: relative;
+  }
+
+  img {
+    aspect-ratio: 1;
+    height: inherit;
+  }
+
+  comment-editable-icon {
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    right: -2px;
+    bottom: -2px;
+    background-color: var(--color-subtle);
+    padding: 2px;
+    border-radius: 9999px;
+    display: grid;
+    place-content: center;
+
+    svg path {
+      fill: var(--color-background-lighter);
+    }
+  }
+}
+
+comment-avatar-picker {
+  border: 1px solid var(--color-border);
+  border-radius: var(--space-xs);
+  background: var(--color-background-lighter);
+  color: var(--color-text);
+  padding: var(--space-s);
+  inline-size: min(22rem, 90vw);
+  box-shadow: var(--shadow-elevation-medium);
+}
+
+@supports (position-area: end) {
+  [popover] {
+    margin-block-start: var(--space-xs);
+    position-area: end span-end;
+    position-try-fallbacks:
+      flip-block,
+      flip-inline,
+      flip-block flip-inline;
+  }
+}
+
+comment-avatar-picker fieldset {
+  border: none;
+  padding: 0;
+  & + * {
+    margin-block-start: var(--space-s);
+  }
+}
+
+comment-avatar-picker legend {
+  font-size: var(--size-step--1);
+  margin-block-end: var(--space-2xs);
+  padding-inline: 0;
+}
+
+avatar-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-xs);
+
+  .preset {
+    position: relative;
+    cursor: pointer;
+    display: block;
+    aspect-ratio: 1;
+
+    &:has(input:checked) {
+      outline: 3px solid var(--color-text);
+      outline-offset: 2px;
+      border-radius: 9999px;
+    }
+  }
+
+  .preset avatar-frame {
+    display: grid;
+    place-content: center;
+    inline-size: 100%;
+    block-size: 100%;
+    border-radius: 9999px;
+    overflow: hidden;
+
+    img {
+      inline-size: 100%;
+      height: 100%;
+      display: block;
+    }
+  }
+
+  .pending-art {
+    cursor: not-allowed;
+  }
+
+  .pending-art avatar-frame {
+    border: 2px dashed var(--color-border);
+    font-size: var(--size-step--2);
+    color: var(--color-subtle);
+    text-align: center;
+    line-height: 1.1;
+  }
+}
+
+.preset input,
+.shape input {
+  position: absolute;
+  opacity: 0;
+}
+
+shape-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border: 1px solid var(--color-border);
+  border-radius: var(--space-xs);
+  overflow: hidden;
+}
+
+.shape {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--space-2xs);
+  cursor: pointer;
+  font-weight: normal;
+  position: relative;
+
+  &:has(input:checked) {
+    background-color: light-dark(
+      oklch(from var(--primary) 90% calc(c * 1) h),
+      oklch(from var(--primary) 30% calc(c) h)
+    );
+
+    avatar-shape-label {
+      color: var(--color-text);
+    }
+  }
+}
+
+
+avatar-shape-preview {
+  width: 3.5rem;
+  height: auto;
+  aspect-ratio: 1;
+  background: var(--color-text);
+  display: block;
+}
+
+/*avatar-shape-label {
+  font-size: var(--size-step--1);
+  color: var(--color-subtle);
+}*/
+
+form.comment-form {
+  --avatar: 2.75rem;
+  display: grid;
+  grid-template-columns: var(--avatar) 1fr;
+  grid-template-areas: "avatar attribution" ". body" ". color" ". submit";
+  gap: var(--space-xs) var(--space-s);
+}
+
+comment-avatar {
+  grid-area: avatar;
+  position: relative;
+}
+
+[data-field="attribution"] {
+  grid-area: attribution;
+}
+
+[data-field="body"] {
+  grid-area: body;
+}
+
+[data-field="color"] {
+  grid-area: color;
+}
+
+[data-field="honeypot"] {
+  position: absolute;
+  left: -9999px;
+}
+
+comment-action {
+  grid-area: submit;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+form > comment-result {
+  grid-column: 2;
+
+  &:empty {
+    display: none;
+  }
+}
+
+form :is(input[type="text"], input[type="password"], textarea) {
+  font: inherit;
+  font-size: var(--size-step--1);
+  color: inherit;
+  background-color: light-dark(
+    oklch(from var(--primary) var(--100)),
+    oklch(from var(--primary) var(--700))
+  );
+  border: 2px solid var(--color-border);
+  border-radius: var(--space-xs);
+  padding: var(--space-xs);
+  inline-size: 100%;
+}
+
+form comment-action button {
+  inline-size: 100%;
+  background-color: light-dark(
+    oklch(from var(--primary) var(--100)),
+    oklch(from var(--primary) var(--700))
+  );
+  border: 2px solid var(--color-border);
+  border-radius: var(--space-xs);
+  padding-block: var(--space-s);
+  cursor: pointer;
+  transition: background-color 0.3s ease-in-out;
+
+  &:hover {
+    background-color: light-dark(
+      oklch(from var(--primary) var(--200)),
+      oklch(from var(--primary) var(--600))
+    );
+  }
+}
+
+form textarea {
+  resize: vertical;
+  height: 4ex;
+  /* max-width: 100%; */
+  min-width: 100%;
+}

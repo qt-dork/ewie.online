@@ -1,0 +1,188 @@
+
+@property --space-stack {
+  syntax: "*";
+  inherits: false;
+}
+
+:where(.prose) :where(:not([data-prose="false"], [data-prose="false"] *)) {
+  &:where(ul, ol, dl, pre, h5, h6, menu, details, table) {
+    margin-block: 0;
+  }
+
+  &:where(blockquote, dd, dl, dt, figcaption, figure, li, ol, p, pre, ul, table) {
+    line-height: 1.5;
+  }
+
+  &:where(h1, h2, h3, h4, h5, h6, p, ul, ol, dl, pre, blockquote) {
+    width: 100%;
+    margin-inline: auto;
+    overflow-wrap: break-word;
+  }
+
+  /* Headings */
+
+  &:where(h1, [data-heading-is="h1"]) {
+    --space-stack: var(--space-xl-2xl);
+    font-size: var(--size-step-5);
+  }
+
+  &:where(h2, [data-heading-is="h2"]) {
+    --space-stack: var(--space-l-xl);
+    font-size: var(--size-step-4);
+  }
+
+  &:where(h3, [data-heading-is="h3"]) {
+    --space-stack: var(--space-m-l);
+    font-size: var(--size-step-3);
+  }
+
+  &:where(h4, [data-heading-is="h4"]) {
+    font-size: var(--size-step-2);
+  }
+
+  &:where(h5, [data-heading-is="h5"]) {
+    font-size: var(--size-step-1);
+  }
+
+  &:where(h6, [data-heading-is="h6"]) {
+    font-size: var(--size-step-0);
+  }
+
+  /* Lists */
+
+  &:where(ul, ol) {
+    padding-inline-start: var(--space-xl);
+    list-style-position: outside;
+  }
+
+  &:where(li, li > *, dd) {
+    --space-stack: var(--space-2xs);
+  }
+
+  /* Block */
+
+  &:where(blockquote, picture, img, video, figure, pre, hr, table) {
+    --space-stack: var(--space-l);
+  }
+
+  &:where(img, video) {
+    border-radius: var(--space-2xs);
+  }
+
+  &:where(figure > *) {
+    --space-stack: 0;
+  }
+
+  &:where(figcaption) {
+    --space-stack: var(--space-xs);
+    color: var(--color-subtle);
+    font-size: var(--size-step--1);
+  }
+
+  /* Inline */
+
+  &:where(kbd) {
+    font-size: var(--size-step--1);
+    border-radius: var(--space-2xs);
+    padding-block: var(--space-2xs-xs);
+    padding-inline: var(--space-xs-s);
+  }
+
+  &:where(cite)::before {
+    content: "—";
+    padding-inline-end: 0.5ch;
+  }
+
+  /* Quotes */
+
+  &:where(blockquote) {
+    /* Inspired and borrowed from multiline.co/mment/ */
+    --color-halftone: var(--color-background-halftone);
+    --size-halftone-dot: 15%;
+    --background-image-halftone:
+      radial-gradient(
+        var(--color-halftone) var(--size-halftone-dot),
+        transparent var(--size-halftone-dot)
+      ),
+      radial-gradient(
+        var(--color-halftone) var(--size-halftone-dot),
+        transparent var(--size-halftone-dot)
+      );
+    border: unset;
+    border-radius: var(--space-xs);
+    /* NOTE: Not using standard space rules */
+    padding-inline: calc(2 * var(--space-s-m)) var(--space-s-m);
+    padding-block: var(--space-s);
+    background-image: var(--background-image-halftone);
+    background-position: 0px 0px 2px 2px;
+    background-size: 4px 4px;
+    position: relative;
+  }
+
+  &:where(blockquote)::before {
+    margin-block: var(--space-s);
+    content: "\200b";
+    display: block;
+    border-radius: 4px;
+    border-inline-start: 3px solid var(--color-border);
+    color: transparent;
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: var(--space-s-m);
+    pointer-events: none;
+  }
+
+  /* Tables */
+
+  &:where(table) {
+    border: 1px var(--color-border) solid;
+    border-radius: var(--space-2xs);
+    max-width: 100%;
+    border-collapse: collapse;
+    overflow: scroll;
+  }
+
+  &:where(th, caption) {
+    text-align: start;
+  }
+
+  &:where(th:first-child, tbody td:first-child) {
+    position: sticky;
+    inset-inline-start: 0;
+    border-inline-end: none;
+    background-color: var(--color-background-lighter);
+  }
+
+  &:where(td:first-of-type, :is(thead, tfoot) th:nth-child(2)) {
+    border-inline-start: none;
+  }
+
+  &:where(th:first-child, tbody td:first-child)::after {
+    content: "";
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-end: 0;
+    width: 1px;
+    height: 100%;
+    background: var(--color-border);
+  }
+
+  &:where(thead th:not(:first-child), td) {
+    text-align: end;
+  }
+
+  &:where(th, td) {
+    border: 1px var(--color-border) solid;
+    padding: 0.25rem 0.75rem;
+  }
+}
+
+:where(.prose),
+:where(.prose) > * + * {
+  :where(blockquote, li, ul, ol, dl, dd, details, figure, div, section, aside):where(
+    :not([data-prose="false"], [data-prose="false"] *)
+  ) > * + * {
+    margin-block-start: var(--space-stack, var(--space-m));
+  }
+  margin-block-start: var(--space-stack, var(--space-m));
+}

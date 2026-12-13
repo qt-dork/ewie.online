@@ -1,0 +1,96 @@
+<comment-form>
+  <form
+    class="comment-form"
+    hx-post="{{ url }}comments"
+    hx-target="find .form-result"
+    hx-swap="innerHTML"
+  >
+    {{# <input type="hidden" name="parent_id" value="{{parent_id}}" /> #}}
+    <comment-avatar>
+      <button type="button" popovertarget="comment-avatar-picker" aria-label="Change avatar">
+        <img class="avatar" src="https://cdn.ewie.online/ca4719f7af550ea00632.png" alt="" data-avatar-mask="circle" data-avatar-preview />
+        <comment-editable-icon>
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="10"
+            height="10"
+            viewBox="0 0 256 256"
+          >
+            <path
+              fill="currentColor"
+              d="M227.31,73.37,182.63,28.68a16,16,0,0,0-22.63,0L36.69,152A15.86,15.86,0,0,0,32,163.31V208a16,16,0,0,0,16,16H92.69A15.86,15.86,0,0,0,104,219.31L227.31,96a16,16,0,0,0,0-22.63ZM192,108.68,147.31,64l24-24L216,84.68Z"
+            >
+            </path>
+          </svg>
+        </comment-editable-icon>
+      </button>
+      <comment-avatar-picker popover id="comment-avatar-picker">
+        <fieldset>
+          <legend>Image</legend>
+          <avatar-grid>
+            <label class="preset" title="Default">
+              <input type="radio" name="avatar_preset" value="default" checked />
+              <avatar-frame><img src="https://cdn.ewie.online/ca4719f7af550ea00632.png" alt="" /></avatar-frame>
+              <avatar-label class="visually-hidden">Default</avatar-label>
+            </label>
+            <label class="preset pending-art" title="There's no other art, sorry!">
+              <input type="radio" name="avatar_preset" value="preset_2" disabled />
+              <avatar-frame><span>coming soon!</span></avatar-frame>
+              <avatar-label class="visually-hidden">More options coming soon!</avatar-label>
+            </label>
+          </avatar-grid>
+        </fieldset>
+        <fieldset>
+          <legend>Shape</legend>
+          <shape-grid>
+            {{ for shape of [
+              ["circle", "Circle"],
+              ["roundrect", "Round rectangle"],
+              ["squircle", "Squircle"],
+              ["egg", "Egg"],
+              ["capsule-small", "Small capsule"],
+              ["capsule-big", "Large capsule"]
+            ] }}
+              <label class="shape">
+                <input type="radio" name="avatar_shape" value="{{ shape[0] }}" {{ if shape[0] === "circle" }}checked{{ /if }} />
+                <avatar-shape-preview data-avatar-mask="{{ shape[0] }}"></avatar-shape-preview>
+                <avatar-shape-label class="visually-hidden">{{ shape[1] }}</avatar-shape-label>
+              </label>
+            {{ /for }}
+          </shape-grid>
+        </fieldset>
+      </comment-avatar-picker>
+    </comment-avatar>
+
+    <comment-field data-field="attribution">
+      <label for="comment-name">Name</label>
+      <input type="text" id="comment-name" name="author" required maxlength="40" placeholder="Geronimo Stilton" />
+    </comment-field>
+
+    <comment-field data-field="body">
+      <label for="comment-body">
+        Comment
+        <span class="info">(supports <a href="https://www.markdownguide.org/basic-syntax/">Markdown</a>!)</span>
+      </label>
+      <textarea id="comment-body" name="body" required maxlength="5000"></textarea>
+    </comment-field>
+
+    <comment-color-field data-field="color">
+
+      <label for="comment-color">Also, favorite color <span class="info">(this is the big one)</span></label>
+      <input type="color" id="comment-color" name="favorite_color" value="#9e9e9e" />
+    </comment-color-field>
+
+    <comment-field data-field="honeypot" aria-hidden="true">
+      <label>Leave this empty <input type="text" name="honey_pot" tabindex="-1" autocomplete="off" /></label>
+    </comment-field>
+
+    <input type="hidden" name="form_token" value="" data-form-token />
+
+    <comment-action>
+      <button type="submit">Submit</button>
+    </comment-action>
+
+    <comment-result class="form-result" aria-live="polite"></comment-result>
+  </form>
+</comment-form>
