@@ -1,0 +1,16 @@
+---
+layout: "layouts/base.vto"
+title: Dashboard
+menu_open: true
+extra_head:
+  - '<meta name="robots" content="noindex">'
+---
+<div
+  id="dashboard"
+  class="dashboard"
+  hx-get="/dashboard/queue"
+  hx-trigger="load"
+  hx-target="this"
+>
+  {{ comp.comments_loading() }}
+</div>

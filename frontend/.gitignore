@@ -1,0 +1,8 @@
+_site
+_cache
+.DS_Store
+.env
+.zed
+.vscode
+deno.lock
+node_modules

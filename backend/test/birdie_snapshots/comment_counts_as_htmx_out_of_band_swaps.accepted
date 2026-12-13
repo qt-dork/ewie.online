@@ -1,0 +1,7 @@
+---
+version: 2.0.2
+title: comment counts as htmx out-of-band swaps
+file: ./test/ewie/comment/handler_test.gleam
+test_name: comment_counts_test
+---
+<span hx-swap-oob="innerHTML:[data-comment-count=&#39;/posts/test-one/&#39;]">1 comment</span><span hx-swap-oob="innerHTML:[data-comment-count=&#39;/posts/test-two/&#39;]">0 comments</span>

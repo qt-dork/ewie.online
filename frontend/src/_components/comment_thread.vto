@@ -1,0 +1,36 @@
+<ol class="thread">
+  {{ for comment of thread }}
+    <li>
+      <article class="comment" id="comment-{{id}}" style="--favorite-color:{{favorite_color}};">
+        <img alt="" class="avatar" data-avatar-mask="{{avatar_shape}}" src="{{avatar_src}}">
+        <div class="attribution">
+          <span class="name">{{author_name}}</span>
+          <relative-time format-style="short" update="1">
+            <time datetime="{{time}}" title="{{time}}">{{time}}</time>
+          </relative-time>
+        </div>
+        <div class="body">
+          {{# markdown to html #}}
+          {{body}}
+        </div>
+        <details class="reply" hx-get="{{url}}" hx-target="find .reply-slot" hx-trigger="toggle once">
+          <summary>
+            <svg> {{# reply icon #}}
+
+            </svg> reply
+          </summary>
+          <div class="reply-slot">
+            {{# whole new form #}}
+          </div>
+        </details>
+      </article>
+      {{ if children }}
+        <ol class="thread">
+          {{ for child_comment of comment.children }}
+            {{# comment #}}
+          {{ /for }}
+        </ol>
+      {{ /if }}
+    </li>
+  {{ /for }}
+</ol>

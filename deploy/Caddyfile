@@ -1,0 +1,91 @@
+{
+    email hey@eviefinch.com
+}
+
+(security_headers) {
+    header {
+        Strict-Transport-Security "max-age=31536000"
+        X-Content-Type-Options nostniff
+        Referrer-Policy strict-origin-when-cross-origin
+        X-Prame-Options SAMEORIGIN
+        -Server
+    }
+}
+
+www.ewie.online {
+    import security_headers
+    redir https://ewie.online{uri} permanent
+}
+
+ewie.online {
+    encode zstd gzip
+
+    import security_headers
+
+    # shitty hell regex because api.ewie.online
+    # causes headaches with cors and i decided
+    # i didn't want to deal with it
+    @backend path_regexp ^(/health|/comment-counts|/comments/new|/posts/.+/comments|/dashboard/(login|logout|menu|queue|comments/.+))$
+    handle @backend {
+    header ?Cache-Control "private, no-store"
+    header X-Robots-Tag noindex
+
+    # reverse proxy the gleam backend
+    reverse_proxy 127.0.0.1:8000 {
+        # i use ip addresses for some nice to haves but i don't store them
+        header_up X-Forwarded-For {client_ip}
+    }
+
+    # the lume stuff
+    handle {
+        root * /srv/ewie/site
+        header Access-Control-Allow-Origin *
+
+        @longlived path /fonts/*  /favicon.ico /favicon.svg /apple-touch-icon.png
+        @revalidate not path /fonts/*  /favicon.ico /favicon.svg /apple-touch-icon.png
+        header @longlived Cache-Control "public, max-age=604800"
+        header @revalidate Cache-Control "public, max-age=0, must-revalidate"
+
+        header /dashboard/* X-Robots-Tag noindex
+
+        file_server
+    }
+
+    handle_errors {
+        import security_headers
+
+        @not_found {
+            root * /srv/ewie/site
+            rewrite * /404.html
+            header Cache-Control no-store
+            file_server
+        }
+
+        handle {
+            header Cache-Control no-store
+            respond "{err.status_code} {err.status_text}"
+        }
+    }
+}
+
+# cms
+cms.ewie.online {
+    encode zstd gzip
+
+    import security_headers
+    header X-Robots-Tag "noindex, nofollow"
+
+    basic_auth {
+        import /etc/caddy/ewie-cms-users
+    }
+
+    reverse_proxy 127.0.0.1:3000
+
+    handle_errors {
+        import security_headers
+        header Cache-Control no-store
+        @down expression {err.status_code} == 502
+        respond @down "The CMS is not running right now. Try again in a short while." 502
+        respond "{err.status_code} {err.status_text}"
+    }
+}

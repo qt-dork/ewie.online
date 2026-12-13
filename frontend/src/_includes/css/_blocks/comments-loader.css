@@ -1,0 +1,63 @@
+.viewer {
+  width: 70px;
+  height: 70px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.animation {
+  margin: 0;
+  padding: 0;
+  height: 70px;
+  aspect-ratio: calc(255 / 65);
+  /* width: auto; */
+  margin-left: calc(70px * -3 + 6px);
+  animation: runcycle calc(1s / 30 * 4) steps(4) infinite reverse;
+  image-rendering: crisp-edges;
+  max-width: unset;
+}
+
+@keyframes runcycle {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.mouse-loader {
+  display: flex;
+  gap: var(--space-m);
+  align-items: center;
+  justify-content: center;
+}
+
+.loading {
+  text-align: center;
+  font-weight: bold;
+  --stack-space: var(--space-xs);
+}
+
+.loading span {
+  display: inline-block;
+  /* --loading-length: 1s; */
+  animation-duration: 1s;
+  animation-name: wave;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+  animation-timing-function: ease-in-out;
+  /* text-align: center; */
+  animation-delay: calc((-10 + var(--i)) * 0.1s);
+}
+
+@keyframes wave {
+  0% {
+    transform: translateY(10%);
+  }
+
+  100% {
+    transform: translateY(-10%);
+  }
+}

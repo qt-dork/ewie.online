@@ -1,0 +1,29 @@
+{
+	admin off
+	auto_https off
+}
+
+:3000 {
+	encode gzip
+
+	# path hell
+	@server path_regexp ^(/health|/comment-counts|/comments/new|/posts/.+/comments|/dashboard/(login|logout|menu|queue|comments/.+))$
+	handle @server {
+		reverse_proxy 127.0.0.1:8000
+	}
+
+	# everything else is lume
+	handle {
+		root * {$LUME_SITE:/workspace/ewie.online/_site}
+		file_server
+	}
+
+	handle_errors {
+		@not_found expression {err.status_code} == 404
+		handle @not_found {
+			root * {$LUME_SITE:/workspace/ewie.online/_site}
+			rewrite * /404.html
+			file_server
+		}
+	}
+}

@@ -1,0 +1,27 @@
+{{ layout "layouts/base.vto" }}
+{{ set postlist = results }}
+
+<header class="header-logo">
+  {{ comp.logo({ url: url }) }}
+</header>
+
+<div>
+  {{ set query_url = postlist.map((post) => `post=${encodeURIComponent(post.url)}`).join("&") }}
+  <div
+    class="blog-posts stack"
+    hx-get="/comment-counts?{{ query_url }}"
+    hx-trigger="load"
+    hx-swap="none"
+  >
+    {{ for post of postlist }}
+      {{set hash = post.url |> hash}}
+      <div class="post-wrapper" style="view-transition-name: post-{{ hash }};">
+        {{ comp.reblog_post.index({ is_timeline: true, ...post }) }}
+      </div>
+    {{ /for }}
+  </div>
+
+  {{ comp.navigation({ pagi: page.data.pagination })}}
+</div>
+
+{{ /layout }}
